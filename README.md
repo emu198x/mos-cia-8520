@@ -78,16 +78,20 @@ No accuracy bugs are open against this chip.
 
 These are places where I don't know that the crate is right.
 
-Nothing is recorded as uncertain.
+- **When a write stops the time-of-day counter.** The crate stops it on a
+  write to any time-of-day register, as the *Amiga Hardware Reference
+  Manual* says. vAmiga stops it only on a write to the high byte, which is
+  how the 6526 behaves. The test follows the manual; I have no measurement
+  from a real 8520 to say which is right.
 
 ## Not modelled
 
 - **Bit-by-bit serial shifting.** The crate takes a whole byte at once. That
   is enough to deliver a keyboard scancode, and the tests do not cover
   shifting the register out bit by bit.
-- **An input synchroniser on the time-of-day pins.** The Agnus crate's
-  comments say the CIA model has none, and that Agnus folds the measured
-  delay into a single event instead.
+- **An input synchroniser on the time-of-day pins.** This is recorded in
+  the Agnus crate's source, not this one: it says the CIA model has none,
+  and that Agnus folds the measured delay into a single event instead.
 
 ## Reporting a difference from real hardware
 
